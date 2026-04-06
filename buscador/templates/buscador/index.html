@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFS Solver | Dark Edition</title>
+    <style>
+        /* Estilos Base - Fondo Negro */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #0f172a; 
+            color: #f8fafc;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Contenedor Principal Centrado */
+        .container { 
+            background: #1e293b; 
+            padding: 2rem; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5), 0 0 15px rgba(56, 189, 248, 0.2); 
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            border: 1px solid #334155;
+        }
+
+        h2 { 
+            color: #38bdf8; 
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+        /* Estilo del Formulario */
+        form { display: flex; flex-direction: column; gap: 15px; }
+
+        input[type="text"] {
+            background: #0f172a;
+            border: 2px solid #334155;
+            padding: 12px;
+            border-radius: 8px;
+            color: #fff;
+            text-align: center;
+            font-size: 1.1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #38bdf8;
+        }
+
+        button {
+            background: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: #7dd3fc;
+            transform: translateY(-2px);
+        }
+
+        /* Resultados */
+        .resultado-box {
+            margin-top: 2rem;
+            text-align: left;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        /* Scrollbar personalizado para los resultados */
+        .resultado-box::-webkit-scrollbar { width: 6px; }
+        .resultado-box::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+
+        .paso { 
+            background: #334155;
+            margin-bottom: 8px;
+            padding: 12px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #38bdf8;
+        }
+
+        .paso-index { color: #38bdf8; font-size: 0.8rem; font-weight: bold; }
+        .paso-datos { font-family: 'Courier New', Courier, monospace; font-size: 1.1rem; }
+
+        .error { 
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ef4444;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>DFS Solver</h2>
+        <p>Introduce la secuencia separada por comas</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="estado_inicial" placeholder="4, 2, 3, 1" autocomplete="off" required>
+            <button type="submit">Ejecutar Algoritmo</button>
+        </form>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if resultado %}
+            <div class="resultado-box">
+                <h3 style="color: #38bdf8; text-align: center;">Ruta de Solución</h3>
+                {% for paso in resultado %}
+                    <div class="paso">
+                        <span class="paso-index">PASO {{ forloop.counter0 }}</span>
+                        <span class="paso-datos">{{ paso }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
